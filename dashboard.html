@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - Laundry</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Tambahkan style dasar ini untuk mengontrol tampilan section */
+        .card.hidden-section { display: none; }
+        .card.active-section { display: block; }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <h1> Manajemen Transaksi Laundry - Kelompok 1</h1>
+        <button id="logoutBtn" class="secondary-btn">Logout</button>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <nav>
+                <a href="#input-transaksi" class="nav-item active">➕ Input Transaksi Baru</a>
+                <a href="#riwayat-transaksi" class="nav-item">📜 Riwayat Transaksi</a>
+                <a href="#data-pelanggan" class="nav-item">👥 Data Pelanggan</a>
+                <a href="#data-layanan" class="nav-item">📦 Jenis Layanan</a>
+                <a href="#laporan" class="nav-item">📄 Laporan Keuangan</a>
+            </nav>
+        </aside>
+
+        <main class="content">
+            
+            <section id="input-transaksi" class="card active-section">
+                <h2> Input Transaksi Baru</h2>
+                <form id="transactionForm">
+                    <h3>Detail Pelanggan & Layanan</h3>
+                    <div class="form-grid-3">
+                        <div class="input-group">
+                            <label for="selectCustomer">Pilih Pelanggan:</label>
+                            <select id="selectCustomer" required>
+                                <option value="">-- Memuat Pelanggan... --</option>
+                            </select>
+                            <small>Belum terdaftar? Kunjungi tab Data Pelanggan.</small>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="selectService">Pilih Layanan (Metode Pencucian):</label>
+                            <select id="selectService" required>
+                                <option value="">-- Memuat Layanan... --</option>
+                            </select>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="weight">Berat/Jumlah Item (Kg/Pcs):</label>
+                            <input type="number" id="weight" required min="0.1" step="0.1" value="1">
+                        </div>
+                    </div>
+                    
+                    <hr style="margin: 20px 0;">
+
+                    <h3>Rincian Biaya & Pengambilan</h3>
+                    <div class="form-grid-3">
+                        <div class="input-group">
+                            <label for="paymentMethod">Metode Pembayaran:</label>
+                            <select id="paymentMethod" required>
+                                <option value="">-- Pilih Metode --</option>
+                                <option value="Tunai">Tunai</option>
+                                <option value="Transfer Bank">Transfer Bank</option>
+                                <option value="E-Wallet">E-Wallet</option>
+                            </select>
+                        </div>
+
+                        <div class="input-group">
+                            <label>Estimasi Pengambilan (LND-005):</label>
+                            <p id="estimatedPickupDate" class="info-data">-- Pilih Layanan --</p>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>TOTAL BIAYA:</label>
+                            <p id="totalCostDisplay" class="total-cost-display">Rp 0</p>
+                            <input type="hidden" id="totalCost" value="0">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="primary-btn wide-btn">Simpan Transaksi & Cetak Struk (LND-004)</button>
+                    <p id="transaction-message" class="info-text"></p>
+                </form>
+            </section>
+
+            <section id="riwayat-transaksi" class="card hidden-section">
+                <h2> Riwayat Transaksi</h2>
+                <table id="transactionTable">
+                    <thead>
+                        <tr>
+                            <th>No. Transaksi</th>
+                            <th>Pelanggan</th>
+                            <th>Layanan</th>
+                            <th>Total Biaya</th>
+                            <th>Estimasi Ambil</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </section>
+            
+            <section id="data-pelanggan" class="card hidden-section">
+                <h2> Input Data Pelanggan </h2>
+                <form id="customerForm">
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="customerName">Nama Pelanggan:</label>
+                            <input type="text" id="customerName" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="customerPhone">No. Telepon:</label>
+                            <input type="tel" id="customerPhone" required>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="customerAddress">Alamat Lengkap:</label>
+                        <textarea id="customerAddress" rows="2" required></textarea>
+                    </div>
+                    <button type="submit" class="primary-btn">Tambah Pelanggan</button>
+                    <p id="customer-message" class="info-text"></p>
+                </form>
+
+                <br>
+                <h3>Daftar Pelanggan</h3>
+                <table id="customerTable">
+                    <thead>
+                        <tr>
+                            <th>Nama</th>
+                            <th>Telepon</th>
+                            <th>Alamat</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </section>
+
+            <section id="data-layanan" class="card hidden-section">
+                <h2> Input Jenis Layanan </h2>
+                <form id="serviceForm">
+                    <div class="form-grid">
+                        <div class="input-group">
+                            <label for="serviceName">Nama Layanan:</label>
+                            <input type="text" id="serviceName" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="servicePrice">Harga per Kilogram/Item:</label>
+                            <input type="number" id="servicePrice" required min="1000">
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label for="serviceDuration">Estimasi Durasi (Jam):</label>
+                        <input type="number" id="serviceDuration" required min="1">
+                    </div>
+                    <button type="submit" class="primary-btn">Tambah Layanan</button>
+                    <p id="service-message" class="info-text"></p>
+                </form>
+
+                <br>
+                <h3>Daftar Layanan Tersedia</h3>
+                <table id="serviceTable">
+                    <thead>
+                        <tr>
+                            <th>Nama Layanan</th>
+                            <th>Harga (Rp)</th>
+                            <th>Durasi (Jam)</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </section>
+
+            <section id="laporan" class="card hidden-section">
+                <h2>Laporan Keuangan </h2>
+                <div class="form-grid-3" style="margin-bottom: 25px;">
+                    <div class="card" style="background-color: var(--color-secondary); padding: 15px;">
+                        <h4>Total Transaksi</h4>
+                        <p id="totalTransaksiDisplay" style="font-size: 2em; font-weight: bold; color: var(--color-primary);">0</p>
+                    </div>
+                    <div class="card" style="background-color: var(--color-secondary); padding: 15px;">
+                        <h4>Total Pendapatan Kotor</h4>
+                        <p id="totalPendapatanDisplay" style="font-size: 2em; font-weight: bold; color: #4CAF50;">Rp 0</p>
+                    </div>
+                    <div class="card" style="background-color: var(--color-secondary); padding: 15px;">
+                        <h4>Transaksi Belum Diambil</h4>
+                        <p id="belumDiambilDisplay" style="font-size: 2em; font-weight: bold; color: #f0ad4e;">0</p>
+                    </div>
+                </div>
+
+                <h3>Detail Transaksi Selesai</h3>
+                <table id="reportTable" class="transaction-table">
+                    <thead>
+                        <tr>
+                            <th>Tanggal Masuk</th> 
+                            <th>No. Transaksi</th>
+                            <th>Pelanggan</th>
+                            <th>Biaya</th>
+                            <th>Metode Bayar</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </section>
+
+        </main>
+    </div>
+    
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Manajemen Transaksi Laundry</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="login-container">
+        <h2>👋 Login Admin/Kasir</h2>
+        <p>Akses ke Website Manajemen Transaksi Laundry</p>
+        <form id="loginForm">
+            <div class="input-group">
+                <label for="username">Username/Email</label>
+                <input type="email" id="email" required placeholder="Masukkan username atau email">
+            </div>
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" required placeholder="Masukkan password">
+            </div>
+            <button type="submit" id="loginBtn">Login</button>
+            <p id="error-message" class="error-text"></p>
+        </form>
+    </div>
+    <script type="module" src="js/firebase-config.js"></script>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
